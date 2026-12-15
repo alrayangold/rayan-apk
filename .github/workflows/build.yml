@@ -29,10 +29,12 @@ jobs:
           sed -i "s|__PKG__|${{ inputs.pkg }}|g" app/build.gradle
           sed -i "s|__PKG__|${{ inputs.pkg }}|g" app/src/main/AndroidManifest.xml
           sed -i "s|__PKG__|${{ inputs.pkg }}|g" app/src/main/java/com/rayan/app/MainActivity.java
-      - name: Ensure gradle
-        run: command -v gradle || (sudo apt-get update -qq && sudo apt-get install -y -qq gradle)
+      - name: Gradle 8.7
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        run: ./gradle-8.7/bin/gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
